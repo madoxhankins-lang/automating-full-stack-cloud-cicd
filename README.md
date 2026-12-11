@@ -55,6 +55,6 @@ For native frontend development, run `npm run dev --workspace frontend` at port 
 - [Deployment guide](docs/DEPLOYMENT.md)
 - [Security details](docs/SECURITY.md)
 - [Monitoring and alerts](docs/MONITORING.md)
-- [Video walkthrough script](docs/VIDEO-WALKTHROUGH.md)
+- [Optional video walkthrough script](docs/VIDEO-WALKTHROUGH.md) — no video was produced or submitted, as requested.
 
 This is an assessed demonstration, using a single EC2 instance and a single-AZ RDS instance to control cost. Read the security limitations before reusing it for production.

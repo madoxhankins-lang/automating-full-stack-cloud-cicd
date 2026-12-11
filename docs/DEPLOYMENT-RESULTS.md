@@ -10,7 +10,7 @@ Verified on **December 11, 2026**, in AWS **us-east-2**.
 | Successful full deployment | https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/actions/runs/48831020045 |
 | Subsequent successful push deployment | https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/actions/runs/48832249203 |
 | CloudWatch dashboard (requires AWS sign-in) | https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=cloud-stack-dev |
-| Demo video and source archive | See the repository's [Releases](https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/releases) |
+| Source archive | See the repository's [Releases](https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/releases) |
 
 The backend instance is `i-06f567eda0ea1e01a`, with application ingress restricted to CloudFront. The frontend bucket is `frontend-911caba`, and the RDS identifier is `cloud-stack-dev`. Use the HTTPS CloudFront URL for both the app and `/api/*`; direct Internet requests to EC2 port 8080 are intentionally blocked.
 

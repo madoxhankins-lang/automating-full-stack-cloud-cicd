@@ -1,4 +1,4 @@
-{"route":"/api/health","status":200,"result":{"status":"OK","version":"4c6f456a6ca1defd8c0fb97cf0caaf17ad61f77f"}}
-{"route":"/api/message","status":200,"result":{"text":"Hello from the backend!","version":"4c6f456a6ca1defd8c0fb97cf0caaf17ad61f77f"}}
+{"route":"/api/health","status":200,"result":{"status":"OK","version":"848630140874ff6c8f99cce7bfe8521ed13b7015"}}
+{"route":"/api/message","status":200,"result":{"text":"Hello from the backend!","version":"848630140874ff6c8f99cce7bfe8521ed13b7015"}}
 {"route":"/api/ready","status":200,"result":{"status":"ready","database":"connected"}}
 {"route":"/api/data","status":200,"result":[{"id":1,"name":"Frontend","description":"React assets delivered from Amazon S3 through CloudFront","created_at":"2026-12-11T17:05:59.021Z"},{"id":2,"name":"Backend","description":"Containerized Node.js API deployed to Amazon EC2","created_at":"2026-12-11T17:05:59.021Z"},{"id":3,"name":"Database","description":"PostgreSQL records queried from an isolated RDS instance","created_at":"2026-12-11T17:05:59.021Z"}]}
