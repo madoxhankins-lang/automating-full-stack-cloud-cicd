@@ -2,8 +2,10 @@ name: Build, test and deploy
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', 'evidence/**', 'README.md']
   pull_request:
     branches: [main]
+    paths-ignore: ['docs/**', 'evidence/**', 'README.md']
   workflow_dispatch:
 permissions:
   contents: read
