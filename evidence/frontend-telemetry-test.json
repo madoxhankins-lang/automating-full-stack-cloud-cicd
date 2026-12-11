@@ -1,0 +1,6 @@
+[
+    {
+        "timestamp": 1797009587931,
+        "message": "{\"event\":\"frontend_error\",\"message\":\"Synthetic frontend telemetry endpoint verification\",\"source\":\"react\"}"
+    }
+]

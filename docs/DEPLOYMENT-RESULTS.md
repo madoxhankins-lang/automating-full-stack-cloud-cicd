@@ -9,6 +9,7 @@ Verified on **December 11, 2026**, in AWS **us-east-2**.
 | Public repository | https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd |
 | Successful full deployment | https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/actions/runs/48831020045 |
 | Subsequent successful push deployment | https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/actions/runs/48832249203 |
+| Final verified pipeline (current pinned Actions) | https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/actions/runs/48835008068 |
 | CloudWatch dashboard (requires AWS sign-in) | https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=cloud-stack-dev |
 | Source archive | See the repository's [Releases](https://github.com/madoxhankins-lang/automating-full-stack-cloud-cicd/releases) |
 
@@ -22,6 +23,7 @@ The backend instance is `i-06f567eda0ea1e01a`, with application ingress restrict
 - Hosted `/api/health`, `/api/message`, `/api/ready` and `/api/data` returned HTTP 200; three actual RDS records were returned.
 - Database proof returned `database_user=cloudapp`, `tls=true`, `can_select=true`, `can_insert=false`, and `can_delete=false`.
 - AWS verification passed: private encrypted RDS; backend-only PostgreSQL ingress; isolated database route table; S3 public-access blocking; IMDSv2; EC2 instance profile; runtime denied access to the admin credential parameter; and nine alarm configurations.
+- Live negative checks confirmed HTTP 403 for direct S3 object access, a timeout for a direct Internet request to EC2 port 8080, and HTTP 403 for a loopback API data request without the origin token. The allowed CloudFront path passed the full hosted smoke test.
 - A deliberately broken candidate image failed readiness. The previous healthy release remained available with the exact same version before and after. See `evidence/rollback-test.json` and its log.
 - CloudWatch API latency/throughput, host memory/disk and database metrics were observed. Application request logs reached CloudWatch.
 - A **synthetic** deployment-failure metric caused an ALARM transition at 17:00:30 UTC. SNS successfully delivered the email. The alarm recovered to OK at 17:06:30 UTC and sent a recovery notification. This synthetic metric is separate from the OIDC configuration failure encountered during setup.
