@@ -40,7 +40,7 @@ jobs:
         run: |
           npm run migrate --workspace backend
           npm start --workspace backend > /tmp/backend.log 2>&1 &
-          for i in {1..20}; do curl -fsS http://localhost:8080/api/ready && break; sleep 1; done
+          for attempt in {1..20}; do echo "Readiness attempt $attempt"; curl -fsS http://localhost:8080/api/ready && break; sleep 1; done
           node scripts/smoke.mjs http://localhost:8080
       - name: Build production containers
         run: |
@@ -103,16 +103,27 @@ jobs:
           aws ssm get-parameter --name "$APP_PARAMETER" --with-decryption --query Parameter.Value --output text > /tmp/app.json
           node scripts/migration-env.mjs /tmp/admin.json /tmp/app.json /tmp/migration.env
           scp /tmp/migration.env ec2-user@"$BACKEND_IP":/home/ec2-user/migration.env
+          # Values below intentionally expand on the trusted Actions runner.
+          # shellcheck disable=SC2029
           ssh ec2-user@"$BACKEND_IP" "aws ecr get-login-password --region '$AWS_REGION' | docker login --username AWS --password-stdin '${ECR_REPOSITORY%%/*}' && docker pull '$ECR_REPOSITORY:$GITHUB_SHA' && docker run --rm --env-file /home/ec2-user/migration.env '$ECR_REPOSITORY:$GITHUB_SHA' node dist/migrate.js; result=\$?; rm -f /home/ec2-user/migration.env; exit \$result"
           rm -f /tmp/admin.json /tmp/app.json /tmp/migration.env
       - name: Deploy backend with readiness gate and rollback
         run: |
           scp scripts/deploy-backend.sh ec2-user@"$BACKEND_IP":/home/ec2-user/deploy-backend.sh
+          # Values below intentionally expand on the trusted Actions runner.
+          # shellcheck disable=SC2029
           ssh ec2-user@"$BACKEND_IP" "sudo bash /home/ec2-user/deploy-backend.sh '$ECR_REPOSITORY:$GITHUB_SHA' '$GITHUB_SHA' '$WEBSITE_URL'"
       - name: Deploy frontend and invalidate CDN
         run: bash scripts/deploy-frontend.sh "$FRONTEND_BUCKET" "$DISTRIBUTION_ID" "$GITHUB_SHA"
       - name: Verify the hosted full stack
         run: node scripts/smoke.mjs "$WEBSITE_URL"
+      - name: Remove temporary migration credentials
+        if: always()
+        run: |
+          rm -f /tmp/admin.json /tmp/app.json /tmp/migration.env
+          if [[ -f ~/.ssh/id_ed25519 ]]; then
+            ssh -o ConnectTimeout=10 ec2-user@"$BACKEND_IP" 'rm -f /home/ec2-user/migration.env' || true
+          fi
       - name: Close temporary SSH ingress
         if: always() && env.RUNNER_CIDR != ''
         run: aws ec2 revoke-security-group-ingress --group-id "$BACKEND_SG" --protocol tcp --port 22 --cidr "$RUNNER_CIDR"
