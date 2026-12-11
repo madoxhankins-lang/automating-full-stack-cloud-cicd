@@ -1,0 +1,123 @@
+name: Build, test and deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-stack-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cloudapp
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: cloudapp
+        ports: ['5432:5432']
+        options: --health-cmd 'pg_isready -U cloudapp' --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Verify real PostgreSQL integration
+        env:
+          DB_HOST: localhost
+          DB_USER: cloudapp
+          DB_NAME: cloudapp
+          DB_PASSWORD: ci-only-password
+        run: |
+          npm run migrate --workspace backend
+          npm start --workspace backend > /tmp/backend.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://localhost:8080/api/ready && break; sleep 1; done
+          node scripts/smoke.mjs http://localhost:8080
+      - name: Build production containers
+        run: |
+          docker build -f backend/Dockerfile -t backend:test .
+          docker build -f frontend/Dockerfile -t frontend:test .
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WEBSITE_URL != ''
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+      BACKEND_IP: ${{ vars.BACKEND_IP }}
+      BACKEND_SG: ${{ vars.BACKEND_SG }}
+      ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
+      FRONTEND_BUCKET: ${{ vars.FRONTEND_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.DISTRIBUTION_ID }}
+      ADMIN_PARAMETER: ${{ vars.ADMIN_PARAMETER }}
+      APP_PARAMETER: ${{ vars.APP_PARAMETER }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: npm ci && npm run build
+      - name: Push immutable backend image
+        run: |
+          REGISTRY=${ECR_REPOSITORY%%/*}
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+          if ! aws ecr describe-images --repository-name "${ECR_REPOSITORY#*/}" --image-ids imageTag="$GITHUB_SHA" >/dev/null 2>&1; then
+            docker build -f backend/Dockerfile -t "$ECR_REPOSITORY:$GITHUB_SHA" .
+            docker push "$ECR_REPOSITORY:$GITHUB_SHA"
+          fi
+      - name: Prepare verified SSH access
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+          RUNNER_IP=$(curl -fsS https://checkip.amazonaws.com)
+          echo "RUNNER_CIDR=$RUNNER_IP/32" >> "$GITHUB_ENV"
+          aws ec2 authorize-security-group-ingress --group-id "$BACKEND_SG" --protocol tcp --port 22 --cidr "$RUNNER_IP/32"
+      - name: Run backward compatible schema migration
+        run: |
+          umask 077
+          aws ssm get-parameter --name "$ADMIN_PARAMETER" --with-decryption --query Parameter.Value --output text > /tmp/admin.json
+          aws ssm get-parameter --name "$APP_PARAMETER" --with-decryption --query Parameter.Value --output text > /tmp/app.json
+          node scripts/migration-env.mjs /tmp/admin.json /tmp/app.json /tmp/migration.env
+          scp /tmp/migration.env ec2-user@"$BACKEND_IP":/home/ec2-user/migration.env
+          ssh ec2-user@"$BACKEND_IP" "aws ecr get-login-password --region '$AWS_REGION' | docker login --username AWS --password-stdin '${ECR_REPOSITORY%%/*}' && docker pull '$ECR_REPOSITORY:$GITHUB_SHA' && docker run --rm --env-file /home/ec2-user/migration.env '$ECR_REPOSITORY:$GITHUB_SHA' node dist/migrate.js; result=\$?; rm -f /home/ec2-user/migration.env; exit \$result"
+          rm -f /tmp/admin.json /tmp/app.json /tmp/migration.env
+      - name: Deploy backend with readiness gate and rollback
+        run: |
+          scp scripts/deploy-backend.sh ec2-user@"$BACKEND_IP":/home/ec2-user/deploy-backend.sh
+          ssh ec2-user@"$BACKEND_IP" "sudo bash /home/ec2-user/deploy-backend.sh '$ECR_REPOSITORY:$GITHUB_SHA' '$GITHUB_SHA' '$WEBSITE_URL'"
+      - name: Deploy frontend and invalidate CDN
+        run: bash scripts/deploy-frontend.sh "$FRONTEND_BUCKET" "$DISTRIBUTION_ID" "$GITHUB_SHA"
+      - name: Verify the hosted full stack
+        run: node scripts/smoke.mjs "$WEBSITE_URL"
+      - name: Close temporary SSH ingress
+        if: always() && env.RUNNER_CIDR != ''
+        run: aws ec2 revoke-security-group-ingress --group-id "$BACKEND_SG" --protocol tcp --port 22 --cidr "$RUNNER_CIDR"
+      - name: Notify deployment failure
+        if: failure()
+        run: |
+          aws cloudwatch put-metric-data --namespace CloudStack/Deployments --metric-data MetricName=Failures,Value=1,Unit=Count
+          aws sns publish --topic-arn '${{ vars.ALERT_TOPIC_ARN }}' --subject 'CloudStack deployment failed' --message "Review https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

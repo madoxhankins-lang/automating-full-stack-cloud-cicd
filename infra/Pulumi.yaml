@@ -1,0 +1,3 @@
+name: cloud-stack
+runtime: nodejs
+description: Containerized full stack application with private RDS, CloudFront, and GitHub Actions

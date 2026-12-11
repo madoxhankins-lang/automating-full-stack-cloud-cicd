@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.pem
+*.key
+.pulumi/
+Pulumi.dev.yaml
+deployment-outputs.json
+test-results/
+playwright-report/
+evidence/private/
