@@ -19,6 +19,9 @@ pulumi login file:///private/path/pulumi-state
 pulumi stack init dev
 pulumi config set aws:region us-east-2
 pulumi config set githubRepository OWNER/REPOSITORY
+# Inspect this repository's real subject prefix; newer repositories include immutable IDs.
+gh api repos/OWNER/REPOSITORY/actions/oidc/customization/sub
+pulumi config set githubOidcSubject 'ACTUAL_SUB_CLAIM_PREFIX:ref:refs/heads/main'
 pulumi config set adminCidr YOUR_PUBLIC_IPV4/32
 pulumi config set sshPublicKey "$(cat /private/path/cloud-project.pub)"
 # Optional: creates an email subscription; recipient must confirm the AWS message.
@@ -57,7 +60,7 @@ Set these repository **Variables** from Pulumi outputs:
 | `APP_PARAMETER` | `appParameterName` |
 | `ALERT_TOPIC_ARN` | `alertTopicArn` |
 
-No long-lived AWS access keys are needed in GitHub. GitHub's OIDC audience is `sts.amazonaws.com`; the subject is restricted to this repository's `main` branch. Pull request builds do not deploy or receive SSH/AWS secrets.
+No long-lived AWS access keys are needed in GitHub. GitHub's OIDC audience is `sts.amazonaws.com`; the subject is restricted to this repository's `main` branch. For this deployment the actual immutable subject is `repo:madoxhankins-lang@230790004/automating-full-stack-cloud-cicd@1492923936:ref:refs/heads/main`. Pull request builds do not deploy or receive SSH/AWS secrets.
 
 ## Delivery sequence
 

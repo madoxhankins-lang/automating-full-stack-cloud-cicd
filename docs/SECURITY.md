@@ -3,7 +3,7 @@
 ## IAM and credentials
 
 - The operator's provisioning identity creates resources. It is separate from CI/CD and EC2 runtime identities.
-- GitHub OIDC trust matches `aud=sts.amazonaws.com` and exactly `repo:OWNER/REPOSITORY:ref:refs/heads/main`.
+- GitHub OIDC trust matches `aud=sts.amazonaws.com` and the exact repository subject plus `:ref:refs/heads/main`. This repository uses GitHub's immutable account/repository IDs in the subject; the configured value was verified against CloudTrail and GitHub's OIDC customization API.
 - CI can write only the app S3 bucket, push only the app ECR repository, invalidate only the app distribution, manage ingress only on the app API security group, read only the two migration parameters, publish only to the app SNS topic, and emit only `CloudStack/Deployments` metrics.
 - EC2 instance profile can pull only the app ECR images, read only the application database parameter and origin-token parameter, write only the two application log groups, and publish only `CWAgent` metrics. It cannot read the admin database parameter.
 - ECR authorization and CloudWatch PutMetricData require wildcard resource scope; the latter is namespace-constrained. These are intentional API-level exceptions.

@@ -7,6 +7,7 @@ const stack=pulumi.getStack();
 const prefix=`cloud-stack-${stack}`;
 const tags={Project:'CloudStack',ManagedBy:'Pulumi',Environment:stack};
 const repo=config.require('githubRepository');
+const githubSubject=config.get('githubOidcSubject')||`repo:${repo}:ref:refs/heads/main`;
 const adminCidr=config.require('adminCidr');
 if(!/^\d+\.\d+\.\d+\.\d+\/32$/.test(adminCidr)) throw Error('adminCidr must be a single trusted IPv4 address (/32)');
 const account=aws.getCallerIdentityOutput({});
@@ -98,7 +99,7 @@ alarm('database-cpu',{namespace:'AWS/RDS',metricName:'CPUUtilization',statistic:
 alarm('deployment-failure',{namespace:'CloudStack/Deployments',metricName:'Failures',statistic:'Sum',period:60,threshold:0,evaluationPeriods:1});
 const existingOidc=config.get('oidcProviderArn');
 const oidc=existingOidc?pulumi.output(existingOidc):new aws.iam.OpenIdConnectProvider('github-oidc',{url:'https://token.actions.githubusercontent.com',clientIdLists:['sts.amazonaws.com'],tags}).arn;
-const deployRole=new aws.iam.Role('github-deploy',{assumeRolePolicy:oidc.apply(arn=>JSON.stringify({Version:'2012-10-17',Statement:[{Effect:'Allow',Principal:{Federated:arn},Action:'sts:AssumeRoleWithWebIdentity',Condition:{StringEquals:{'token.actions.githubusercontent.com:aud':'sts.amazonaws.com','token.actions.githubusercontent.com:sub':`repo:${repo}:ref:refs/heads/main`}}}]})),tags});
+const deployRole=new aws.iam.Role('github-deploy',{assumeRolePolicy:oidc.apply(arn=>JSON.stringify({Version:'2012-10-17',Statement:[{Effect:'Allow',Principal:{Federated:arn},Action:'sts:AssumeRoleWithWebIdentity',Condition:{StringEquals:{'token.actions.githubusercontent.com:aud':'sts.amazonaws.com','token.actions.githubusercontent.com:sub':githubSubject}}}]})),tags});
 new aws.iam.RolePolicy('github-deploy-policy',{role:deployRole.id,policy:pulumi.all([bucket.arn,ecr.arn,distribution.arn,apiSg.arn,adminParameter.arn,appParameter.arn,topic.arn]).apply(([b,e,d,sg,admin,app,alerts])=>JSON.stringify({Version:'2012-10-17',Statement:[
  {Effect:'Allow',Action:['s3:ListBucket'],Resource:b},
  {Effect:'Allow',Action:['s3:GetObject','s3:PutObject','s3:DeleteObject'],Resource:`${b}/*`},

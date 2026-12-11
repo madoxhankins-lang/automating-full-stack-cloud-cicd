@@ -71,9 +71,11 @@ jobs:
           node-version: '24'
           cache: npm
       - uses: aws-actions/configure-aws-credentials@v4
+        id: aws
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+          retry-max-attempts: 3
       - run: npm ci && npm run build
       - name: Push immutable backend image
         run: |
@@ -128,7 +130,7 @@ jobs:
         if: always() && env.RUNNER_CIDR != ''
         run: aws ec2 revoke-security-group-ingress --group-id "$BACKEND_SG" --protocol tcp --port 22 --cidr "$RUNNER_CIDR"
       - name: Notify deployment failure
-        if: failure()
+        if: failure() && steps.aws.outcome == 'success'
         run: |
           aws cloudwatch put-metric-data --namespace CloudStack/Deployments --metric-data MetricName=Failures,Value=1,Unit=Count
           aws sns publish --topic-arn '${{ vars.ALERT_TOPIC_ARN }}' --subject 'CloudStack deployment failed' --message "Review https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
