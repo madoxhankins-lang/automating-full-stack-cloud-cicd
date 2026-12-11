@@ -1,0 +1,45 @@
+{
+    "Label": "Latency",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-11T11:06:00-06:00",
+            "Average": 13.457777777777778,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:10:00-06:00",
+            "Average": 2.2725,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:13:00-06:00",
+            "Average": 0.9899999999999999,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:09:00-06:00",
+            "Average": 0.8925,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:08:00-06:00",
+            "Average": 13.857777777777777,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:12:00-06:00",
+            "Average": 2.404,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:07:00-06:00",
+            "Average": 5.237272727272727,
+            "Unit": "Milliseconds"
+        },
+        {
+            "Timestamp": "2026-12-11T11:11:00-06:00",
+            "Average": 0.71,
+            "Unit": "Milliseconds"
+        }
+    ]
+}

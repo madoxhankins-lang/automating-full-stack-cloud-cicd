@@ -24,6 +24,8 @@ The Pulumi dashboard displays throughput/errors, latency, CPU/memory, database c
 
 ## Controlled alarm demonstration
 
+The completed deployment's confirmed SNS subscription delivered both the ALARM test and recovery emails. Failure notification steps run after AWS authentication succeeds; failures before AWS authentication are visible as failed GitHub Actions runs and must use GitHub's own notification settings.
+
 For an isolated lab demonstration, write one `CloudStack/Deployments` metric with `MetricName=Failures,Value=1,Unit=Count`, wait for the deployment-failure alarm to enter ALARM, and verify SNS/CloudWatch history. This is a **synthetic alarm test**, not a claim that a real deployment failed. Do not change production CPU/error thresholds just to get a screenshot.
 
 To test backend rollback, deploy the same image with a known-invalid database configuration only in a separate test environment; readiness must fail before replacing the active release. A candidate startup or readiness failure preserves the existing service. Verify the hosted version remains unchanged afterward.

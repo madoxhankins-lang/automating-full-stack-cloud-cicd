@@ -1,0 +1,87 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::frontend-911caba"
+        },
+        {
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::frontend-911caba/*"
+        },
+        {
+            "Action": [
+                "ecr:GetAuthorizationToken"
+            ],
+            "Effect": "Allow",
+            "Resource": "*"
+        },
+        {
+            "Action": [
+                "ecr:BatchCheckLayerAvailability",
+                "ecr:InitiateLayerUpload",
+                "ecr:UploadLayerPart",
+                "ecr:CompleteLayerUpload",
+                "ecr:PutImage",
+                "ecr:BatchGetImage",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:DescribeImages"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ecr:us-east-2:214389102286:repository/cloud-stack-dev-backend"
+        },
+        {
+            "Action": [
+                "cloudfront:CreateInvalidation",
+                "cloudfront:GetInvalidation"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:cloudfront::214389102286:distribution/E12V871Y6G4E3J"
+        },
+        {
+            "Action": [
+                "ec2:AuthorizeSecurityGroupIngress",
+                "ec2:RevokeSecurityGroupIngress"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ec2:us-east-2:214389102286:security-group/sg-0d2da8383a1380700"
+        },
+        {
+            "Action": [
+                "ssm:GetParameter"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:ssm:us-east-2:214389102286:parameter/cloud-stack-dev/database-admin",
+                "arn:aws:ssm:us-east-2:214389102286:parameter/cloud-stack-dev/database-app"
+            ]
+        },
+        {
+            "Action": [
+                "sns:Publish"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+        },
+        {
+            "Action": [
+                "cloudwatch:PutMetricData"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "cloudwatch:namespace": "CloudStack/Deployments"
+                }
+            },
+            "Effect": "Allow",
+            "Resource": "*"
+        }
+    ]
+}

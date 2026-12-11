@@ -1,0 +1,21 @@
+Login Succeeded
+WARNING! Your password will be stored unencrypted in /root/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credentials-store
+
+rollback-test-20261211111216: Pulling from cloud-stack-dev-backend
+916b0eb93fde: Already exists
+3657a7aaa0e0: Already exists
+487164e95a66: Already exists
+7b62b8e38bea: Already exists
+abd0e2b792d6: Already exists
+be935328dfbf: Already exists
+613ffa46b63a: Already exists
+1c38f86fa681: Already exists
+629855b12e36: Already exists
+Digest: sha256:f0854736cdbb5387e9ecd6667e82a1675d0901f63833355a19c448bbd5403206
+Status: Downloaded newer image for 214389102286.dkr.ecr.us-east-2.amazonaws.com/cloud-stack-dev-backend:rollback-test-20261211111216
+214389102286.dkr.ecr.us-east-2.amazonaws.com/cloud-stack-dev-backend:rollback-test-20261211111216
+302a82bf88c82996a466408bbdda45ae1a02e526392915f6328df576a4632dc6
+backend-candidate
+Candidate failed database readiness; existing service preserved

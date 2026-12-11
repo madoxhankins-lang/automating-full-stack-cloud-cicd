@@ -1,0 +1,7 @@
+{
+  "test": "Intentionally broken candidate image",
+  "candidateExit": 1,
+  "versionBefore": "937548fc82b94bff58db78b808175070ba27e9f8",
+  "versionAfter": "937548fc82b94bff58db78b808175070ba27e9f8",
+  "result": "PASS: failed candidate rejected; healthy current release preserved"
+}

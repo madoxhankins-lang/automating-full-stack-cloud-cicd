@@ -1,0 +1,8 @@
+{
+  "testType": "Synthetic deployment failure metric, not a real failed application rollout",
+  "alarmName": "deployment-failure-d9bc458",
+  "emailSubject": "ALARM: \"deployment-failure-d9bc458\" in US East (Ohio)",
+  "receivedAtUtc": "2026-12-11T17:00:30Z",
+  "destination": "Confirmed project owner email address",
+  "result": "CloudWatch entered ALARM, invoked SNS, and the notification was verified in the recipient mailbox"
+}

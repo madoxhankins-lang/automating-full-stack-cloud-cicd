@@ -1,0 +1,170 @@
+Updating (dev):
+
+@ updating.......
+ +  pulumi:pulumi:Stack cloud-stack-dev creating (0s) 
+@ updating........
+ +  pulumi:pulumi:Stack cloud-stack-dev creating (4s) warning: BucketV2 is deprecated: s3.BucketV2 has been deprecated in favor of s3.Bucket
+ +  pulumi:pulumi:Stack cloud-stack-dev creating (4s) warning: BucketVersioningV2 is deprecated: aws.s3/bucketversioningv2.BucketVersioningV2 has been deprecated in favor of aws.s3/bucketversioning.BucketVersioning
+ +  pulumi:pulumi:Stack cloud-stack-dev creating (4s) warning: BucketServerSideEncryptionConfigurationV2 is deprecated: aws.s3/bucketserversideencryptionconfigurationv2.BucketServerSideEncryptionConfigurationV2 has been deprecated in favor of aws.s3/bucketserversideencryptionconfiguration.BucketServerSideEncryptionConfiguration
+ +  pulumi:pulumi:Stack cloud-stack-dev creating (4s) warning: BucketWebsiteConfigurationV2 is deprecated: aws.s3/bucketwebsiteconfigurationv2.BucketWebsiteConfigurationV2 has been deprecated in favor of aws.s3/bucketwebsiteconfiguration.BucketWebsiteConfiguration
+ +  pulumi:pulumi:Stack cloud-stack-dev creating (4s) warning: BucketCorsConfigurationV2 is deprecated: aws.s3/bucketcorsconfigurationv2.BucketCorsConfigurationV2 has been deprecated in favor of aws.s3/bucketcorsconfiguration.BucketCorsConfiguration
+@ updating.....
+ +  aws:rds:ParameterGroup postgres-parameters creating (0s) 
+ +  aws:iam:Role runtime-role creating (0s) 
+ +  aws:iam:OpenIdConnectProvider github-oidc creating (0s) 
+ +  aws:ec2:KeyPair deployment-key creating (0s) 
+ +  aws:cloudwatch:LogGroup system-logs creating (0s) 
+@ updating....
+ +  random:index:RandomPassword database-admin-password creating (0s) 
+ +  random:index:RandomPassword database-app-password creating (0s) 
+ +  aws:cloudwatch:LogGroup backend-logs creating (0s) 
+@ updating....
+ +  aws:cloudfront:OriginAccessControl frontend-oac creating (0s) 
+ +  aws:ec2:Vpc vpc creating (0s) 
+ +  random:index:RandomPassword database-admin-password created (0.56s) 
+ +  random:index:RandomPassword database-app-password created (0.49s) 
+ +  aws:ec2:KeyPair deployment-key created (1s) 
+ +  aws:s3:BucketV2 frontend creating (0s) 
+ +  aws:sns:Topic alerts creating (0s) 
+ +  aws:ecr:Repository backend-images creating (0s) 
+ +  random:index:RandomPassword origin-password creating (0s) 
+ +  aws:iam:OpenIdConnectProvider github-oidc created (1s) 
+ +  aws:iam:Role github-deploy creating (0s) 
+@ updating....
+ +  random:index:RandomPassword origin-password created (0.39s) 
+ +  aws:cloudwatch:LogGroup system-logs created (2s) 
+ +  aws:cloudwatch:LogGroup backend-logs created (1s) 
+ +  aws:cloudfront:OriginAccessControl frontend-oac created (1s) 
+ +  aws:ssm:Parameter origin-token creating (0s) 
+ +  aws:iam:Role runtime-role created (2s) 
+ +  aws:iam:Role github-deploy created (0.46s) 
+ +  aws:ecr:Repository backend-images created (0.81s) 
+ +  aws:iam:InstanceProfile instance-profile creating (0s) 
+ +  aws:rds:ParameterGroup postgres-parameters created (2s) 
+ +  aws:ecr:LifecyclePolicy image-retention creating (0s) 
+@ updating....
+ +  aws:sns:Topic alerts created (1s) 
+ +  aws:sns:TopicPolicy alert-policy creating (0s) 
+ +  aws:cloudwatch:MetricAlarm api-error-rate creating (0s) 
+ +  aws:ecr:LifecyclePolicy image-retention created (0.30s) 
+ +  aws:cloudwatch:MetricAlarm api-latency creating (0s) 
+ +  aws:cloudwatch:MetricAlarm deployment-failure creating (0s) 
+ +  aws:sns:TopicPolicy alert-policy created (0.30s) 
+ +  aws:ssm:Parameter origin-token created (1s) 
+ +  aws:cloudwatch:MetricAlarm deployment-failure created (0.59s) 
+ +  aws:cloudwatch:MetricAlarm api-latency created (0.61s) 
+ +  aws:cloudwatch:MetricAlarm api-error-rate created (0.70s) 
+ +  aws:s3:BucketV2 frontend created (2s) 
+ +  aws:s3:BucketPublicAccessBlock frontend-private creating (0s) 
+ +  aws:s3:BucketWebsiteConfigurationV2 website-configuration creating (0s) 
+@ updating....
+ +  aws:s3:BucketVersioningV2 frontend-versioning creating (0s) 
+ +  aws:s3:BucketServerSideEncryptionConfigurationV2 frontend-encryption creating (0s) 
+ +  aws:ec2:Vpc vpc created (3s) 
+ +  aws:s3:BucketPublicAccessBlock frontend-private created (0.34s) 
+ +  aws:ec2:SecurityGroup api-sg creating (0s) 
+ +  aws:s3:BucketWebsiteConfigurationV2 website-configuration created (0.40s) 
+ +  aws:ec2:Subnet database-private-0 creating (0s) 
+ +  aws:ec2:RouteTable private-routes creating (0s) 
+ +  aws:ec2:InternetGateway internet creating (0s) 
+ +  aws:ec2:Subnet database-private-1 creating (0s) 
+ +  aws:ec2:Subnet public creating (0s) 
+ +  aws:s3:BucketServerSideEncryptionConfigurationV2 frontend-encryption created (0.61s) 
+@ updating....
+ +  aws:ec2:RouteTable private-routes created (0.93s) 
+ +  aws:ec2:InternetGateway internet created (0.95s) 
+ +  aws:ec2:RouteTable public-routes creating (0s) 
+ +  aws:ec2:Subnet database-private-0 created (1s) 
+ +  aws:ec2:Subnet database-private-1 created (1s) 
+ +  aws:ec2:RouteTableAssociation private-route-0 creating (0s) 
+ +  aws:ec2:RouteTableAssociation private-route-1 creating (0s) 
+ +  aws:rds:SubnetGroup database-subnets creating (0s) 
+ +  aws:s3:BucketVersioningV2 frontend-versioning created (1s) 
+ +  aws:ec2:RouteTableAssociation private-route-1 created (0.42s) 
+@ updating....
+ +  aws:ec2:RouteTableAssociation private-route-0 created (0.48s) 
+ +  aws:ec2:RouteTable public-routes created (1s) 
+ +  aws:rds:SubnetGroup database-subnets created (1s) 
+@ updating....
+ +  aws:ec2:SecurityGroup api-sg created (2s) 
+ +  aws:ec2:SecurityGroup database-sg creating (0s) 
+@ updating.....
+ +  aws:iam:InstanceProfile instance-profile created (6s) 
+ +  aws:ec2:SecurityGroup database-sg created (2s) 
+ +  aws:rds:Instance database creating (0s) 
+@ updating..........
+ +  aws:ec2:Subnet public created (11s) 
+ +  aws:ec2:RouteTableAssociation public-route-association creating (0s) 
+ +  aws:ec2:RouteTableAssociation public-route-association created (0.37s) 
+@ updating....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+ +  aws:rds:Instance database created (599s) 
+ +  aws:cloudwatch:MetricAlarm database-connections creating (0s) 
+ +  aws:ssm:Parameter admin-db-config creating (0s) 
+ +  aws:ssm:Parameter app-db-config creating (0s) 
+ +  aws:cloudwatch:MetricAlarm database-cpu creating (0s) 
+@ updating....
+ +  aws:cloudwatch:MetricAlarm database-connections created (0.46s) 
+ +  aws:cloudwatch:MetricAlarm database-cpu created (0.45s) 
+ +  aws:ssm:Parameter admin-db-config created (0.48s) 
+ +  aws:ssm:Parameter app-db-config created (0.48s) 
+ +  aws:ec2:Instance api-instance creating (0s) 
+ +  aws:iam:RolePolicy runtime-policy creating (0s) 
+ +  aws:iam:RolePolicy runtime-policy created (0.41s) 
+@ updating................
+ +  aws:ec2:Instance api-instance created (13s) 
+ +  aws:cloudwatch:MetricAlarm disk creating (0s) 
+ +  aws:ec2:Eip api-address creating (0s) 
+ +  aws:cloudwatch:Dashboard operations creating (0s) 
+ +  aws:cloudwatch:MetricAlarm cpu creating (0s) 
+ +  aws:cloudwatch:MetricAlarm memory creating (0s) 
+ +  aws:cloudwatch:MetricAlarm system-health creating (0s) 
+ +  aws:cloudwatch:MetricAlarm cpu created (0.41s) 
+@ updating....
+ +  aws:cloudwatch:MetricAlarm system-health created (0.46s) 
+ +  aws:cloudwatch:Dashboard operations created (0.67s) 
+ +  aws:cloudwatch:MetricAlarm memory created (0.78s) 
+ +  aws:cloudwatch:MetricAlarm disk created (0.80s) 
+@ updating.....
+ +  aws:ec2:Eip api-address created (2s) 
+ +  aws:cloudfront:Distribution cdn creating (0s) 
+@ updating.......................................................................................................................................................................................
+ +  aws:cloudfront:Distribution cdn created (180s) 
+ +  aws:s3:BucketPolicy frontend-policy creating (0s) 
+ +  aws:s3:BucketCorsConfigurationV2 frontend-cors creating (0s) 
+ +  aws:iam:RolePolicy github-deploy-policy creating (0s) 
+ +  aws:iam:RolePolicy github-deploy-policy created (0.40s) 
+@ updating....
+ +  aws:s3:BucketPolicy frontend-policy created (0.52s) 
+ +  aws:s3:BucketCorsConfigurationV2 frontend-cors created (0.74s) 
+ +  pulumi:pulumi:Stack cloud-stack-dev created (814s) 5 warnings
+Diagnostics:
+  pulumi:pulumi:Stack (cloud-stack-dev):
+    warning: BucketV2 is deprecated: s3.BucketV2 has been deprecated in favor of s3.Bucket
+    warning: BucketVersioningV2 is deprecated: aws.s3/bucketversioningv2.BucketVersioningV2 has been deprecated in favor of aws.s3/bucketversioning.BucketVersioning
+    warning: BucketServerSideEncryptionConfigurationV2 is deprecated: aws.s3/bucketserversideencryptionconfigurationv2.BucketServerSideEncryptionConfigurationV2 has been deprecated in favor of aws.s3/bucketserversideencryptionconfiguration.BucketServerSideEncryptionConfiguration
+    warning: BucketWebsiteConfigurationV2 is deprecated: aws.s3/bucketwebsiteconfigurationv2.BucketWebsiteConfigurationV2 has been deprecated in favor of aws.s3/bucketwebsiteconfiguration.BucketWebsiteConfiguration
+    warning: BucketCorsConfigurationV2 is deprecated: aws.s3/bucketcorsconfigurationv2.BucketCorsConfigurationV2 has been deprecated in favor of aws.s3/bucketcorsconfiguration.BucketCorsConfiguration
+
+Outputs:
+    adminParameterName   : "/cloud-stack-dev/database-admin"
+    alertTopicArn        : "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+    appParameterName     : "/cloud-stack-dev/database-app"
+    backendInstanceId    : "i-06f567eda0ea1e01a"
+    backendIp            : "3.150.146.176"
+    backendRepository    : "214389102286.dkr.ecr.us-east-2.amazonaws.com/cloud-stack-dev-backend"
+    backendSecurityGroup : "sg-0d2da8383a1380700"
+    dashboardUrl         : "https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=cloud-stack-dev"
+    databaseEndpoint     : "cloud-stack-dev.c9qg2moi4zr1.us-east-2.rds.amazonaws.com"
+    databaseId           : "cloud-stack-dev"
+    databaseSecurityGroup: "sg-07cab7bc2127e4b4d"
+    deployRoleArn        : "arn:aws:iam::214389102286:role/github-deploy-493f431"
+    distributionId       : "E12V871Y6G4E3J"
+    frontendBucket       : "frontend-911caba"
+    runtimeRoleName      : "runtime-role-773c28c"
+    websiteUrl           : "https://d2qp354jhyzefw.cloudfront.net"
+
+Resources:
+    + 56 created
+
+Duration: 13m40s
+

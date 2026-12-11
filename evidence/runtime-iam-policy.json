@@ -1,0 +1,55 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": [
+                "ecr:GetAuthorizationToken"
+            ],
+            "Effect": "Allow",
+            "Resource": "*"
+        },
+        {
+            "Action": [
+                "ecr:BatchGetImage",
+                "ecr:GetDownloadUrlForLayer",
+                "ecr:BatchCheckLayerAvailability"
+            ],
+            "Effect": "Allow",
+            "Resource": "arn:aws:ecr:us-east-2:214389102286:repository/cloud-stack-dev-backend"
+        },
+        {
+            "Action": [
+                "ssm:GetParameter"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:ssm:us-east-2:214389102286:parameter/cloud-stack-dev/database-app",
+                "arn:aws:ssm:us-east-2:214389102286:parameter/cloud-stack-dev/origin-token"
+            ]
+        },
+        {
+            "Action": [
+                "logs:CreateLogStream",
+                "logs:PutLogEvents",
+                "logs:DescribeLogStreams"
+            ],
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:logs:us-east-2:214389102286:log-group:/cloud-stack-dev/backend:*",
+                "arn:aws:logs:us-east-2:214389102286:log-group:/cloud-stack-dev/system:*"
+            ]
+        },
+        {
+            "Action": [
+                "cloudwatch:PutMetricData"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "cloudwatch:namespace": "CWAgent"
+                }
+            },
+            "Effect": "Allow",
+            "Resource": "*"
+        }
+    ]
+}

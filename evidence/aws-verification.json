@@ -1,0 +1,291 @@
+{
+  "checkedAt": "2026-12-11T16:59:11.8911288Z",
+  "region": "us-east-2",
+  "checks": "PASS: private encrypted RDS; backend-only PostgreSQL; IMDSv2; runtime instance profile; private S3; isolated DB routes; runtime denied admin parameter; nine alarm configurations",
+  "database": {
+    "id": "cloud-stack-dev",
+    "status": "available",
+    "public": false,
+    "encrypted": true,
+    "engine": "postgres",
+    "version": "16.13",
+    "subnets": [
+      "subnet-01d9a6d3ced5da96b",
+      "subnet-0570f1e8542b1b8ab"
+    ],
+    "performanceInsights": true
+  },
+  "securityGroups": [
+    {
+      "GroupId": "sg-0d2da8383a1380700",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "CloudStack"
+        },
+        {
+          "Key": "Environment",
+          "Value": "dev"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Pulumi"
+        }
+      ],
+      "VpcId": "vpc-09ae636c74af98859",
+      "SecurityGroupArn": "arn:aws:ec2:us-east-2:214389102286:security-group/sg-0d2da8383a1380700",
+      "OwnerId": "214389102286",
+      "GroupName": "api-sg-453d2f3",
+      "Description": "CloudFront API origin and explicitly trusted administration",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8080,
+          "ToPort": 8080,
+          "UserIdGroupPairs": [],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": [
+            {
+              "Description": "CloudFront origin traffic only",
+              "PrefixListId": "pl-b6a144df"
+            }
+          ]
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 22,
+          "ToPort": 22,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "Operator SSH",
+              "CidrIp": "[operator IPv4]/32"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-07cab7bc2127e4b4d",
+      "IpPermissionsEgress": [],
+      "Tags": [
+        {
+          "Key": "ManagedBy",
+          "Value": "Pulumi"
+        },
+        {
+          "Key": "Project",
+          "Value": "CloudStack"
+        },
+        {
+          "Key": "Environment",
+          "Value": "dev"
+        }
+      ],
+      "VpcId": "vpc-09ae636c74af98859",
+      "SecurityGroupArn": "arn:aws:ec2:us-east-2:214389102286:security-group/sg-07cab7bc2127e4b4d",
+      "OwnerId": "214389102286",
+      "GroupName": "database-sg-ecd8ff0",
+      "Description": "Only API instances can connect to PostgreSQL",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 5432,
+          "ToPort": 5432,
+          "UserIdGroupPairs": [
+            {
+              "UserId": "214389102286",
+              "GroupId": "sg-0d2da8383a1380700"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ],
+  "privateRouteTables": [
+    {
+      "Associations": [
+        {
+          "Main": false,
+          "RouteTableAssociationId": "rtbassoc-0b4a8d38f0623db25",
+          "RouteTableId": "rtb-06e3fc17ace54be22",
+          "SubnetId": "subnet-01d9a6d3ced5da96b",
+          "AssociationState": {
+            "State": "associated"
+          }
+        },
+        {
+          "Main": false,
+          "RouteTableAssociationId": "rtbassoc-010ec619d232f3a9f",
+          "RouteTableId": "rtb-06e3fc17ace54be22",
+          "SubnetId": "subnet-0570f1e8542b1b8ab",
+          "AssociationState": {
+            "State": "associated"
+          }
+        }
+      ],
+      "PropagatingVgws": [],
+      "RouteTableId": "rtb-06e3fc17ace54be22",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.42.0.0/16",
+          "GatewayId": "local",
+          "Origin": "CreateRouteTable",
+          "State": "active"
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "ManagedBy",
+          "Value": "Pulumi"
+        },
+        {
+          "Key": "Environment",
+          "Value": "dev"
+        },
+        {
+          "Key": "Project",
+          "Value": "CloudStack"
+        }
+      ],
+      "VpcId": "vpc-09ae636c74af98859",
+      "OwnerId": "214389102286"
+    }
+  ],
+  "s3PublicAccessBlock": {
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+  },
+  "runtimeAdminParameterDecision": "explicitDeny",
+  "secureParameters": [
+    {
+      "Name": "/cloud-stack-dev/database-admin",
+      "Type": "SecureString",
+      "KeyId": "alias/aws/ssm"
+    },
+    {
+      "Name": "/cloud-stack-dev/database-app",
+      "Type": "SecureString",
+      "KeyId": "alias/aws/ssm"
+    },
+    {
+      "Name": "/cloud-stack-dev/origin-token",
+      "Type": "SecureString",
+      "KeyId": "alias/aws/ssm"
+    }
+  ],
+  "alarms": [
+    {
+      "AlarmName": "api-error-rate-f5bae4e",
+      "StateValue": "OK",
+      "MetricName": null,
+      "Namespace": null,
+      "Threshold": 5,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "api-latency-9e343e2",
+      "StateValue": "OK",
+      "MetricName": "Latency",
+      "Namespace": "CloudStack/API",
+      "Threshold": 1000,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "cpu-11a2023",
+      "StateValue": "OK",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/EC2",
+      "Threshold": 80,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "database-connections-3a49936",
+      "StateValue": "OK",
+      "MetricName": "DatabaseConnections",
+      "Namespace": "AWS/RDS",
+      "Threshold": 70,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "database-cpu-6412c8e",
+      "StateValue": "OK",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/RDS",
+      "Threshold": 80,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "deployment-failure-d9bc458",
+      "StateValue": "OK",
+      "MetricName": "Failures",
+      "Namespace": "CloudStack/Deployments",
+      "Threshold": 0,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "disk-8d3fbf6",
+      "StateValue": "OK",
+      "MetricName": "disk_used_percent",
+      "Namespace": "CWAgent",
+      "Threshold": 80,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "memory-68483ac",
+      "StateValue": "OK",
+      "MetricName": "mem_used_percent",
+      "Namespace": "CWAgent",
+      "Threshold": 85,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    },
+    {
+      "AlarmName": "system-health-6f56b01",
+      "StateValue": "OK",
+      "MetricName": "StatusCheckFailed",
+      "Namespace": "AWS/EC2",
+      "Threshold": 0,
+      "AlarmActions": [
+        "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+      ]
+    }
+  ],
+  "note": "Operator administration IPv4 was redacted from this public evidence copy."
+}

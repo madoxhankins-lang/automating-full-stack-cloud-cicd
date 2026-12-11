@@ -1,0 +1,45 @@
+Updating (dev):
+
+@ updating....................
+    pulumi:pulumi:Stack cloud-stack-dev running warning: BucketV2 is deprecated: s3.BucketV2 has been deprecated in favor of s3.Bucket
+    pulumi:pulumi:Stack cloud-stack-dev running warning: BucketVersioningV2 is deprecated: aws.s3/bucketversioningv2.BucketVersioningV2 has been deprecated in favor of aws.s3/bucketversioning.BucketVersioning
+    pulumi:pulumi:Stack cloud-stack-dev running warning: BucketServerSideEncryptionConfigurationV2 is deprecated: aws.s3/bucketserversideencryptionconfigurationv2.BucketServerSideEncryptionConfigurationV2 has been deprecated in favor of aws.s3/bucketserversideencryptionconfiguration.BucketServerSideEncryptionConfiguration
+    pulumi:pulumi:Stack cloud-stack-dev running warning: BucketWebsiteConfigurationV2 is deprecated: aws.s3/bucketwebsiteconfigurationv2.BucketWebsiteConfigurationV2 has been deprecated in favor of aws.s3/bucketwebsiteconfiguration.BucketWebsiteConfiguration
+    pulumi:pulumi:Stack cloud-stack-dev running warning: BucketCorsConfigurationV2 is deprecated: aws.s3/bucketcorsconfigurationv2.BucketCorsConfigurationV2 has been deprecated in favor of aws.s3/bucketcorsconfiguration.BucketCorsConfiguration
+@ updating.......
+ ~  aws:iam:Role github-deploy updating (0s) [diff: ~assumeRolePolicy]
+@ updating....
+ ~  aws:iam:Role github-deploy updated (0.67s) [diff: ~assumeRolePolicy]
+    pulumi:pulumi:Stack cloud-stack-dev  5 warnings
+Diagnostics:
+  pulumi:pulumi:Stack (cloud-stack-dev):
+    warning: BucketV2 is deprecated: s3.BucketV2 has been deprecated in favor of s3.Bucket
+    warning: BucketVersioningV2 is deprecated: aws.s3/bucketversioningv2.BucketVersioningV2 has been deprecated in favor of aws.s3/bucketversioning.BucketVersioning
+    warning: BucketServerSideEncryptionConfigurationV2 is deprecated: aws.s3/bucketserversideencryptionconfigurationv2.BucketServerSideEncryptionConfigurationV2 has been deprecated in favor of aws.s3/bucketserversideencryptionconfiguration.BucketServerSideEncryptionConfiguration
+    warning: BucketWebsiteConfigurationV2 is deprecated: aws.s3/bucketwebsiteconfigurationv2.BucketWebsiteConfigurationV2 has been deprecated in favor of aws.s3/bucketwebsiteconfiguration.BucketWebsiteConfiguration
+    warning: BucketCorsConfigurationV2 is deprecated: aws.s3/bucketcorsconfigurationv2.BucketCorsConfigurationV2 has been deprecated in favor of aws.s3/bucketcorsconfiguration.BucketCorsConfiguration
+
+Outputs:
+    adminParameterName   : "/cloud-stack-dev/database-admin"
+    alertTopicArn        : "arn:aws:sns:us-east-2:214389102286:cloud-stack-dev-alerts"
+    appParameterName     : "/cloud-stack-dev/database-app"
+    backendInstanceId    : "i-06f567eda0ea1e01a"
+    backendIp            : "3.150.146.176"
+    backendRepository    : "214389102286.dkr.ecr.us-east-2.amazonaws.com/cloud-stack-dev-backend"
+    backendSecurityGroup : "sg-0d2da8383a1380700"
+    dashboardUrl         : "https://us-east-2.console.aws.amazon.com/cloudwatch/home?region=us-east-2#dashboards:name=cloud-stack-dev"
+    databaseEndpoint     : "cloud-stack-dev.c9qg2moi4zr1.us-east-2.rds.amazonaws.com"
+    databaseId           : "cloud-stack-dev"
+    databaseSecurityGroup: "sg-07cab7bc2127e4b4d"
+    deployRoleArn        : "arn:aws:iam::214389102286:role/github-deploy-493f431"
+    distributionId       : "E12V871Y6G4E3J"
+    frontendBucket       : "frontend-911caba"
+    runtimeRoleName      : "runtime-role-773c28c"
+    websiteUrl           : "https://d2qp354jhyzefw.cloudfront.net"
+
+Resources:
+    ~ 1 updated
+    56 unchanged
+
+Duration: 23s
+

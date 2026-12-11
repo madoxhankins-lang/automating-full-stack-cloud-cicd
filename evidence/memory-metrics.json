@@ -1,0 +1,60 @@
+{
+    "Label": "mem_used_percent",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-11T11:01:00-06:00",
+            "Average": 17.330280832817426,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T11:05:00-06:00",
+            "Average": 17.295794778894535,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T10:56:00-06:00",
+            "Average": 42.50468470190338,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T11:02:00-06:00",
+            "Average": 17.330280832817426,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T10:57:00-06:00",
+            "Average": 17.819318007121577,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T11:06:00-06:00",
+            "Average": 24.12569543412956,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T10:59:00-06:00",
+            "Average": 17.52182385520843,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T11:03:00-06:00",
+            "Average": 17.304104671406076,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T10:58:00-06:00",
+            "Average": 17.83967724377485,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T11:00:00-06:00",
+            "Average": 17.973882007836227,
+            "Unit": "Percent"
+        },
+        {
+            "Timestamp": "2026-12-11T11:04:00-06:00",
+            "Average": 17.302858187529345,
+            "Unit": "Percent"
+        }
+    ]
+}
